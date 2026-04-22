@@ -1,14 +1,16 @@
 import { useState } from "react";
-import { View, Text, TextInput, Button } from "react-native";
-import { transactions } from "../store/transactions";
+import { View, Text, TextInput, Button, StyleSheet } from "react-native";
 import { router } from "expo-router";
+import { useTransactions } from "../store/TransactionContext";
 
 export default function AddScreen() {
+  const { addTransaction } = useTransactions();
+
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
 
-  const addTransaction = () => {
-    transactions.push({
+  const handleAdd = () => {
+    addTransaction({
       id: Date.now().toString(),
       description,
       amount: parseFloat(amount),
@@ -19,41 +21,38 @@ export default function AddScreen() {
   };
 
   return (
-    <View style={{ flex: 1, padding: 20 }}>
-      <Text style={{ fontSize: 24, marginBottom: 10 }}>
-        Add Transaction
-      </Text>
+    <View style={styles.container}>
+      <Text style={styles.title}>Add Transaction</Text>
 
-    <TextInput
+      <TextInput
         placeholder="Description"
         placeholderTextColor="gray"
         onChangeText={setDescription}
-        style={{
-            borderWidth: 1,
-            borderColor: "#ccc",
-            padding: 10,
-            marginBottom: 10,
-            color: "black",
-            borderRadius: 8,
-        }}
-    />
+        style={styles.input}
+      />
 
-    <TextInput
+      <TextInput
         placeholder="Amount"
         placeholderTextColor="gray"
         keyboardType="numbers-and-punctuation"
         onChangeText={setAmount}
-        style={{
-            borderWidth: 1,
-            borderColor: "#ccc",
-            padding: 10,
-            marginBottom: 10,
-            color: "black",
-            borderRadius: 8,
-        }}
-    />
+        style={styles.input}
+      />
 
-      <Button title="Add" onPress={addTransaction} />
+      <Button title="Add" onPress={handleAdd} />
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: { flex: 1, padding: 20 },
+  title: { fontSize: 24, marginBottom: 10 },
+  input: {
+    borderWidth: 1,
+    borderColor: "#ccc",
+    padding: 10,
+    marginBottom: 10,
+    color: "black",
+    borderRadius: 8,
+  },
+});

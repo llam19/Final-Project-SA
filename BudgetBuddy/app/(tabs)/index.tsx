@@ -1,20 +1,17 @@
 import { View, Text, StyleSheet } from "react-native";
 import { Link } from "expo-router";
-import { transactions } from "../../store/transactions";
+import { useTransactions } from "../../store/TransactionContext";
 
 export default function HomeScreen() {
+  const { transactions } = useTransactions();
+
   const balance = transactions.reduce((sum, t) => sum + t.amount, 0);
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>BudgetBuddy</Text>
 
-      <Text style={styles.subtitle}>
-        Track your money easily
-      </Text>
-
-      <Text style={{ fontSize: 20, marginTop: 20 }}>
-        Balance: ${balance}
-      </Text>
+      <Text style={styles.balance}>Balance: ${balance}</Text>
 
       <Link href="/transactions" style={styles.button}>
         View Transactions
@@ -38,12 +35,13 @@ const styles = StyleSheet.create({
     fontSize: 32,
     fontWeight: "bold",
   },
-  subtitle: {
+  balance: {
+    fontSize: 20,
+    marginTop: 15,
     marginBottom: 20,
-    color: "gray",
   },
   button: {
-    marginTop: 15,
+    marginTop: 10,
     fontSize: 18,
     color: "white",
     backgroundColor: "#4f46e5",

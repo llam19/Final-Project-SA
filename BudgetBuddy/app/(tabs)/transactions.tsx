@@ -1,8 +1,10 @@
 import { View, Text, FlatList, Pressable, StyleSheet } from "react-native";
 import { Link } from "expo-router";
-import { transactions } from "../../store/transactions";
+import { useTransactions } from "../../store/TransactionContext";
 
 export default function TransactionsScreen() {
+  const { transactions } = useTransactions();
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Transactions</Text>
@@ -11,10 +13,7 @@ export default function TransactionsScreen() {
         data={transactions}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <Link
-            href={{ pathname: "/details", params: item }}
-            asChild
-          >
+          <Link href={{ pathname: "/details", params: item }} asChild>
             <Pressable style={styles.card}>
               <Text style={styles.name}>{item.description}</Text>
               <Text
@@ -36,7 +35,6 @@ export default function TransactionsScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 20 },
   title: { fontSize: 26, fontWeight: "bold", marginBottom: 10 },
-
   card: {
     padding: 15,
     marginBottom: 10,
@@ -46,7 +44,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     elevation: 2,
   },
-
   name: { fontSize: 16 },
   amount: { fontSize: 16, fontWeight: "bold" },
 });
